@@ -8,6 +8,8 @@ The data is © Unicode, Inc., under the Unicode License v3 in [license.txt](lice
 
 ## Adding a release
 
+A weekly workflow, [Unicode release check](.github/workflows/unicode-release-check.yml), opens an issue here when Unicode publishes a version newer than the newest tag. It does not add the release: a new version changes test data downstream, so that stays a deliberate step.
+
 ```sh
 cd ucd-mirror && version=18.0.0 && rm -rf ucd && mkdir ucd && curl -sSfL "https://www.unicode.org/Public/$version/ucd/UCD.zip" -o /tmp/UCD.zip && unzip -q /tmp/UCD.zip -d ucd && curl -sSfL https://www.unicode.org/license.txt -o license.txt && git add . && git commit -m "Unicode $version" && git tag "$version" && git push --follow-tags
 ```
